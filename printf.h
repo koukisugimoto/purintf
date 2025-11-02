@@ -1,0 +1,33 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   printf.h                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kosugimo <kosugimo@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/02 07:04:08 by kosugimo          #+#    #+#             */
+/*   Updated: 2025/11/02 08:57:08 by kosugimo         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PRINTF_H
+# define PRINTF_H
+
+# include <stdarg.h>
+# include <stdlib.h>
+# include <sys/types.h>
+# include <unistd.h>
+
+int		print_str(va_list args);
+int		print_char(va_list args);
+int		print_decimal(va_list args);
+int		print_pointer(va_list args);
+int		print_unsigned_dec(va_list args);
+int		print_hex_upper(va_list args);
+int		print_hex_lower(va_list args);
+int		print_int(va_list args);
+int		print_percent(va_list args);
+int		ft_printf(const char *format, ...);
+size_t	ft_strlen(const char *str);
+
+#endif
