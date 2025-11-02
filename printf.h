@@ -6,7 +6,7 @@
 /*   By: kosugimo <kosugimo@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 07:04:08 by kosugimo          #+#    #+#             */
-/*   Updated: 2025/11/02 08:57:08 by kosugimo         ###   ########.fr       */
+/*   Updated: 2025/11/02 10:31:07 by kosugimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,5 +29,6 @@ int		print_int(va_list args);
 int		print_percent(va_list args);
 int		ft_printf(const char *format, ...);
 size_t	ft_strlen(const char *str);
+char	*convert_to_hex(unsigned long dec, int upper_flag);
 
 #endif
