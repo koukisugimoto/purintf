@@ -6,7 +6,7 @@
 /*   By: kosugimo <kosugimo@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 15:29:57 by kosugimo          #+#    #+#             */
-/*   Updated: 2025/11/02 08:31:36 by kosugimo         ###   ########.fr       */
+/*   Updated: 2025/11/07 03:00:55 by kosugimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,8 @@ static void	init_table(int (*table[128])(va_list))
 static int	handle_specifier(const char **format, va_list args,
 		int (*table[128])(va_list))
 {
-	char	specifier;
-	int		len;
+	int	specifier;
+	int	len;
 
 	(*format)++;
 	specifier = **format;
@@ -51,10 +51,9 @@ static int	handle_specifier(const char **format, va_list args,
 
 static int	parse_format(const char *format, va_list args)
 {
-	int		total_len;
-	int		(*table[128])(va_list);
-	int		tmp;
-	char	specifier;
+	int	total_len;
+	int	(*table[128])(va_list);
+	int	tmp;
 
 	total_len = 0;
 	init_table(table);

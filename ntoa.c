@@ -6,13 +6,13 @@
 /*   By: kosugimo <kosugimo@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 17:00:00 by kosugimo          #+#    #+#             */
-/*   Updated: 2025/11/03 17:48:01 by kosugimo         ###   ########.fr       */
+/*   Updated: 2025/11/07 03:27:40 by kosugimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "printf.h"
 
-static void	fill_result(char *result, long num, int dig, int sign)
+static void	fill_result(char *result, unsigned long num, size_t dig, int sign)
 {
 	while (dig--)
 	{
@@ -23,30 +23,45 @@ static void	fill_result(char *result, long num, int dig, int sign)
 	}
 }
 
-char	*utoa(void)
+char	*ft_utoa(unsigned int n)
 {
-}
+	char			*result;
+	size_t			dig;
+	unsigned long	num;
 
-char	*ft_itoa(int n)
-{
-	char	*result;
-	int		dig;
-	int		sign;
-	long	num;
-
-	num = (long)n;
-	sign = 0;
+	num = (unsigned long)n;
 	dig = dig_count(num, 10);
 	result = malloc(sizeof(char) * (dig + 1));
 	if (!result)
 		return (NULL);
 	result[dig] = '\0';
+	fill_result(result, num, dig, 0);
+	return (result);
+}
+
+char	*ft_itoa(int n)
+{
+	char	*result;
+	size_t	dig;
+	int		sign;
+	long	num;
+
+	num = (long)n;
+	sign = 0;
 	if (num < 0)
 	{
 		num *= -1;
 		sign = 1;
-		result[0] = '-';
 	}
+	dig = dig_count(num, 10);
+	if (sign == 1)
+		dig += 1;
+	result = malloc(sizeof(char) * (dig + 1));
+	if (!result)
+		return (NULL);
+	result[dig] = '\0';
+	if (sign == 1)
+		result[0] = '-';
 	fill_result(result, num, dig, sign);
 	return (result);
 }

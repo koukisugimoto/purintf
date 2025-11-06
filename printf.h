@@ -6,7 +6,7 @@
 /*   By: kosugimo <kosugimo@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 07:04:08 by kosugimo          #+#    #+#             */
-/*   Updated: 2025/11/02 17:35:07 by kosugimo         ###   ########.fr       */
+/*   Updated: 2025/11/07 03:13:13 by kosugimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,10 @@ int		print_hex_lower(va_list args);
 int		print_int(va_list args);
 int		print_percent(va_list args);
 int		ft_printf(const char *format, ...);
-size_t	ft_strlen(const char *str);
 char	*convert_to_hex(unsigned long dec, int upper_flag);
 char	*ft_itoa(int n);
+char	*ft_utoa(unsigned int u);
+size_t	ft_strlen(const char *str);
+size_t	dig_count(unsigned long dec, int base);
 
 #endif
