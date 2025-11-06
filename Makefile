@@ -1,0 +1,31 @@
+CC = cc
+
+CFLAGS = -Wall -Wextra -Werror
+
+AR  = ar rcs
+
+RM = rm -f
+
+NAME = libftprintf.a
+
+SRCS = chars.c ntoa.c numbers.c ft_printf.c utils.c
+
+OBJS = $(SRCS:.c=.o)
+
+all: $(NAME)
+
+$(NAME): $(OBJS)
+	$(AR) $(NAME) $(OBJS)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	$(RM) $(OBJS)
+
+fclean: clean
+	$(RM) $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re

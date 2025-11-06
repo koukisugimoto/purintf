@@ -6,11 +6,11 @@
 /*   By: kosugimo <kosugimo@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 17:00:00 by kosugimo          #+#    #+#             */
-/*   Updated: 2025/11/07 03:27:40 by kosugimo         ###   ########.fr       */
+/*   Updated: 2025/11/07 04:24:32 by kosugimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printf.h"
+#include "ft_printf.h"
 
 static void	fill_result(char *result, unsigned long num, size_t dig, int sign)
 {

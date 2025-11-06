@@ -6,11 +6,11 @@
 /*   By: kosugimo <kosugimo@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 08:55:48 by kosugimo          #+#    #+#             */
-/*   Updated: 2025/11/03 17:48:03 by kosugimo         ###   ########.fr       */
+/*   Updated: 2025/11/07 04:24:45 by kosugimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printf.h"
+#include "ft_printf.h"
 
 size_t	ft_strlen(const char *str)
 {

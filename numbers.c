@@ -6,11 +6,11 @@
 /*   By: kosugimo <kosugimo@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 07:02:17 by kosugimo          #+#    #+#             */
-/*   Updated: 2025/11/07 02:36:53 by kosugimo         ###   ########.fr       */
+/*   Updated: 2025/11/07 04:24:42 by kosugimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printf.h"
+#include "ft_printf.h"
 
 int	print_decimal(va_list args)
 {
