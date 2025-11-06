@@ -6,7 +6,7 @@
 /*   By: kosugimo <kosugimo@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 07:02:24 by kosugimo          #+#    #+#             */
-/*   Updated: 2025/11/02 10:42:44 by kosugimo         ###   ########.fr       */
+/*   Updated: 2025/11/03 20:46:43 by kosugimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,32 +31,15 @@ int	print_str(va_list args)
 	if (!s)
 		return (write(1, "(null)", 6));
 	len = ft_strlen(s);
-	if (write(1, s, len) != len)
+	if (write(1, s, len) != (ssize_t)len)
 		return (-1);
 	return (len);
 }
 
-int	print_pointer(va_list args)
-{
-	unsigned long	p;
-	char			*result;
-	int				total;
-
-	p = (unsigned long)va_arg(args, void *);
-	if (p == 0)
-		return (write(1, "(nil)", 5));
-	result = convert_to_hex(p, 0);
-	if (!result)
-		return (-1);
-	total = ft_strlen(result);
-	if (write(1, "0x", 2) != 2)
-		return (-1);
-	if (write(1, result, total) != total)
-		return (-1);
-	free(result);
-	return (total + 2);
-}
-
 int	print_percent(va_list args)
 {
+	(void)args;
+	if (write(1, "%", 1) != 1)
+		return (-1);
+	return (1);
 }

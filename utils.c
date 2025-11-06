@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   common.c                                           :+:      :+:    :+:   */
+/*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: kosugimo <kosugimo@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 08:55:48 by kosugimo          #+#    #+#             */
-/*   Updated: 2025/11/02 10:30:11 by kosugimo         ###   ########.fr       */
+/*   Updated: 2025/11/03 17:48:03 by kosugimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printf.h";
+#include "printf.h"
 
 size_t	ft_strlen(const char *str)
 {
@@ -22,7 +22,7 @@ size_t	ft_strlen(const char *str)
 	return (len);
 }
 
-static size_t	dig_count(unsigned long dec)
+size_t	dig_count(unsigned long dec, int base)
 {
 	size_t	len;
 
@@ -30,11 +30,13 @@ static size_t	dig_count(unsigned long dec)
 	if (dec == 0)
 		len = 1;
 	else
+	{
 		while (0 < dec)
 		{
-			dec /= 16;
+			dec /= base;
 			len++;
 		}
+	}
 	return (len);
 }
 
@@ -44,7 +46,7 @@ char	*convert_to_hex(unsigned long dec, int upper_flag)
 	char	*str;
 	char	*base;
 
-	dig = dig_count(dec);
+	dig = dig_count(dec, 16);
 	if (upper_flag)
 		base = "0123456789ABCDEF";
 	else
