@@ -6,7 +6,7 @@
 /*   By: kosugimo <kosugimo@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 07:02:17 by kosugimo          #+#    #+#             */
-/*   Updated: 2025/11/07 04:24:42 by kosugimo         ###   ########.fr       */
+/*   Updated: 2025/11/14 03:02:31 by kosugimo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ int	print_decimal(va_list args)
 		return (free(s), -1);
 	return (free(s), len);
 }
+
 int	print_unsigned_dec(va_list args)
 {
 	unsigned int	num;
@@ -42,6 +43,7 @@ int	print_unsigned_dec(va_list args)
 		return (free(s), -1);
 	return (free(s), len);
 }
+
 int	print_hex_upper(va_list args)
 {
 	unsigned int	num;
@@ -57,6 +59,7 @@ int	print_hex_upper(va_list args)
 		return (free(result), -1);
 	return (free(result), total);
 }
+
 int	print_hex_lower(va_list args)
 {
 	unsigned int	num;
